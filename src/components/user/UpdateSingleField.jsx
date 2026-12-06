@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react'
-import TextField from '@mui/material/TextField'
 import IconButton from '@mui/material/IconButton'
 import Box from '@mui/material/Box'
+import FormField from '@components/ui/FormField'
 import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 import service from '@service/config';
@@ -46,8 +46,7 @@ function UpdateSingleField({value, setPropertyToEdit, propertyToEdit}) {
 
   return (
     <Box >
-      <TextField
-        label=""
+      <FormField
         value={input.value}
         onChange={(e) => setInput({value: e.target.value, error: null})}
         error={input.error !== null}

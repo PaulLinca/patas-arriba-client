@@ -1,4 +1,3 @@
-import logo from "@assets/images/logo.png";
 import { Link, useNavigate } from "react-router-dom";
 
 import countryPhoneCode from "@data/country-phone-code.json";
@@ -13,6 +12,12 @@ import IconButton from "@mui/material/IconButton";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Alert from "@mui/material/Alert";
+import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
+import AlternateEmailIcon from "@mui/icons-material/AlternateEmail";
+import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
+import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import FormField from "@components/ui/FormField";
 
 import { useEffect, useState } from "react";
 import service from "@service/config";
@@ -231,36 +236,33 @@ function Signup() {
           Registro
         </Typography>
 
-        <TextField
+        <FormField
           label="Correo Electronico"
-          variant="outlined"
+          icon={<MailOutlinedIcon />}
           value={email.value}
           onChange={handleEmail}
-          fullWidth
           margin="normal"
           required
-          error={email.hasUserInteracted && email.error !== null} // can display and any error exists
+          error={email.hasUserInteracted && email.error !== null}
           helperText={email.error}
         />
 
-        <TextField
+        <FormField
           label="Nombre de Usuario"
-          variant="outlined"
+          icon={<AlternateEmailIcon />}
           value={username.value}
           onChange={handleUsername}
-          fullWidth
           margin="normal"
           required
           error={username.hasUserInteracted && username.error !== null}
           helperText={username.error}
         />
 
-        <TextField
+        <FormField
           label="Nombre Completo"
-          variant="outlined"
+          icon={<PersonOutlinedIcon />}
           value={fullName.value}
           onChange={handleFullName}
-          fullWidth
           margin="normal"
           required
           error={fullName.hasUserInteracted && fullName.error !== null}
@@ -287,10 +289,9 @@ function Signup() {
 
           {/* //TODO. Make it a button with flags, then it will update the code on a box on the side */}
 
-          <TextField
+          <FormField
             label="Número de Móvil"
-            variant="outlined"
-            fullWidth
+            icon={<PhoneOutlinedIcon />}
             value={phoneNumber.value}
             onChange={handlePhoneNumber}
             sx={{ width: "55%" }}
@@ -302,11 +303,10 @@ function Signup() {
 
         <Alert severity="warning">Tu número telefónico podrá ser compartido con otros voluntarios para ponerse en contacto al organizar eventos o grupos de coche</Alert>
 
-        <TextField
+        <FormField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
-          variant="outlined"
-          fullWidth
+          icon={<LockOutlinedIcon />}
           value={password.value}
           onChange={handlePassword}
           margin="normal"
@@ -329,15 +329,14 @@ function Signup() {
           }}
         />
 
-        <TextField
+        <FormField
           label="Confirmar Contraseña"
           type={showPassword ? "text" : "password"}
-          variant="outlined"
+          icon={<LockOutlinedIcon />}
           value={confirmPassword.value}
           onChange={handleConfirmPassword}
           margin="normal"
           required
-          fullWidth
           error={
             confirmPassword.hasUserInteracted && confirmPassword.error !== null
           }

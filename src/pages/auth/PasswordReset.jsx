@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import LoadingButton from '@mui/lab/LoadingButton';
 import Alert from "@mui/material/Alert";
@@ -9,6 +8,8 @@ import InputAdornment from "@mui/material/InputAdornment";
 import IconButton from "@mui/material/IconButton";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import FormField from "@components/ui/FormField";
 
 import validateField from "@utils/validateField";
 import GoBack from "@components/navigation/GoBack";
@@ -137,11 +138,10 @@ function PasswordReset() {
         onSubmit={handleSubmit}
       >
 
-        <TextField
+        <FormField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
-          variant="outlined"
-          fullWidth
+          icon={<LockOutlinedIcon />}
           value={password.value}
           onChange={handlePassword}
           margin="normal"
@@ -164,15 +164,14 @@ function PasswordReset() {
           }}
         />
 
-        <TextField
+        <FormField
           label="Confirmar Contraseña"
           type={showPassword ? "text" : "password"}
-          variant="outlined"
+          icon={<LockOutlinedIcon />}
           value={confirmPassword.value}
           onChange={handleConfirmPassword}
           margin="normal"
           required
-          fullWidth
           error={
             confirmPassword.hasUserInteracted && confirmPassword.error !== null
           }
